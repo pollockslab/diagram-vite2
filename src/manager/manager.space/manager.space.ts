@@ -141,3 +141,31 @@ async function InsertOpenTX(
     return diagram;
 }
 
+/**
+ * @description 현재 _SPCE 정보 기준으로, 다이어그램 생성.
+ * @param cmd 
+ */
+async function InsertDiagramTX(
+    cmd: IndexeddbType.StoreCommand,
+    data: {type: DiagramsType.ClassName; [key: string]: unknown} | DiagramsType.serialize.Union,
+) {
+    // 1. 데이터 토대로 다이어그램 생성.
+    const diagram = await _MNGR.diagram.InsertTX(cmd, data);
+
+    // 2. 스페이스에 추가
+    _SPCE.Update(diagram);
+
+    /**
+     * 2-1. 이걸 여기서 먼저 만들어보자.
+     * 할일)
+     * 1. _SPCE.diagrams 에 있는지 확인. 없으면 추가
+     * 2. 추가 잘 안됐으면 반려플래그 하나 세우기.
+     * 
+     * 3. _SPCE.grid 에 추가하기.
+     */
+
+
+    // 3. 그리드 업데이트
+
+
+}

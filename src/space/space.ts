@@ -22,8 +22,9 @@ export class Space {
         this.diagrams.clear();
     }
 
-
-    Update(col: number, row: number, serialize: SpaceType.serialize.Grid) {
+    // _MNGR 에서 업데이트를 만들고, _SPCE 에서는 각 자식모듈에 따로 추가하는
+    // 기능만 만들자. 여기에서 판단을 하면 _MNGR 이랑 짬뽕됨
+    Update(diagram: DiagramsType.Instance) {
         const cell = new SpaceGridCell();
         cell.serialize = serialize;
         this.grid.Set([col, row], cell);
@@ -39,6 +40,10 @@ export class Space {
         // 없으면 continue;
         // 있으면 체크해야지
 
+    }
+
+    CreateGridCell(col, row) {
+        
     }
 
     Delete(id: string) {

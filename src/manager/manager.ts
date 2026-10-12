@@ -10,7 +10,7 @@ import * as ManagerSpaceGrid    from './manager.space/manager.space.grid'
 import * as ManagerTabMemento   from './manager.tab_memento'
 import * as ManagerTab          from './manager.tab'
 import * as ManagerCollision    from './manager.collision/manager.collision'
-import * as ManagerView         from './manager.view'
+import * as ManagerView         from './manager.view/manager.view'
 
 
 // 실시간으로 프로그램 상태를 확인

@@ -18,8 +18,10 @@ export function GetCellPoints(rect: ViewType.GetRect): [number, number][] {
         bottom  : Math.floor(rect.bottom/GRID_HEIGHT)*GRID_HEIGHT,
     };
     const points: [number, number][] = [];
-    for (let y = range.top; y <= range.bottom; y += GRID_HEIGHT) {
-        for (let x = range.left; x <= range.right; x += GRID_WIDTH) {
+    // [Patch] 화면에 걸쳐서 잘리는 그리드 셀 포함시키도록 보정.
+    // NOTE: 다이어그램 최대크기를 1000x1000 으로 가정하고 맞춤.
+    for (let y = range.top-GRID_HEIGHT; y <= range.bottom+GRID_HEIGHT; y += GRID_HEIGHT) {
+        for (let x = range.left-GRID_WIDTH; x <= range.right+GRID_WIDTH; x += GRID_WIDTH) {
             points.push([x, y]);
         }
     }
