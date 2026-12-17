@@ -25,3 +25,13 @@ export interface GetRect {
     width   : number;
     height  : number; 
 }
+
+export interface serialize {
+    zoom    : number;
+    x       : number;
+    y       : number;
+    width   : number;
+    height  : number;
+    offsetW : number;
+    offsetH : number;
+}

@@ -5,6 +5,8 @@ import { SpaceGridCell } from './space.grid/space.grid.cell'
 import * as SpaceCollision from './space.collision'
 import * as SpaceType from './space.type'
 
+const GRID_WIDTH  = SpaceGridCell.GRID_WIDTH;
+const GRID_HEIGHT = SpaceGridCell.GRID_HEIGHT;
 
 export class Space {
     id: SpaceType.ID = null;
@@ -26,8 +28,8 @@ export class Space {
     // 기능만 만들자. 여기에서 판단을 하면 _MNGR 이랑 짬뽕됨
     Update(diagram: DiagramsType.Instance) {
         const cell = new SpaceGridCell();
-        cell.serialize = serialize;
-        this.grid.Set([col, row], cell);
+        // cell.serialize = serialize;
+        // this.grid.Set([col, row], cell);
 
         // [Diagrams]
         // cell 의 목록을 추출해서 나온 다이어그램객체를 넣어야되는데
@@ -42,12 +44,25 @@ export class Space {
 
     }
 
-    CreateGridCell(col, row) {
-        
+    GetCellPoint(x: number, y: number): {x: number, y: number} {
+        return {
+            x: Math.floor(x/GRID_WIDTH)*GRID_WIDTH,
+            y: Math.floor(y/GRID_HEIGHT)*GRID_HEIGHT,
+        };
     }
+    FindGrid(diagramID: DiagramsType.ID) {
+        if(!diagramID) {return;}
+        const diagram = this.diagrams.get(diagramID);
+        if(!diagram) {return;}
 
-    Delete(id: string) {
+        // x, y 를 넣자고 생각하니 꼬였음. Rect부터 x, y 가 없음
+        // 방법1. 다이어그램코어마다 x,y 꺼내오는 함수를 오버라이딩 식으로 만든다
+        // 방법2. x,y 를 axis 에 넣는다
+        // 방법3. 각 다이어그램마다 x,y 를 가진다
 
+        // 근데 다이어그램코어마다 getter 로 x,y 가져오게 하는게 나아보이는데
+        // 
+        // const point = this.GetCellPoint(diagram)
     }
 }
 

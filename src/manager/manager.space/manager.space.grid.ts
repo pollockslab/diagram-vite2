@@ -9,7 +9,13 @@ const GRID_WIDTH  = SpaceGridCell.GRID_WIDTH;
 const GRID_HEIGHT = SpaceGridCell.GRID_HEIGHT;
 
 
-
+// 이런걸 만드니까 복잡해지는거다. _SPCE 에 넣던가 해라
+export function GetCellPoint(x: number, y: number): {x: number, y: number} {
+    return {
+        x: Math.floor(x/GRID_WIDTH)*GRID_WIDTH,
+        y: Math.floor(y/GRID_HEIGHT)*GRID_HEIGHT,
+    };
+}
 export function GetCellPoints(rect: ViewType.GetRect): [number, number][] {
     const range = {
         left    : Math.floor(rect.left/GRID_WIDTH)*GRID_WIDTH,
@@ -27,6 +33,8 @@ export function GetCellPoints(rect: ViewType.GetRect): [number, number][] {
     }
     return points;
 }
+
+
 
 
 async function AddChildTX(

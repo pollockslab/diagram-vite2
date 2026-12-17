@@ -6,7 +6,7 @@ import { ViewEffect } from './view.effect'
 import * as ViewType from './view.type'
 import './view.css'
 
-
+// 뷰 시리얼라이즈 만들자(디비엔 안넣어도)
 export class View {
     panel: HTMLDivElement;
     pos = {
@@ -49,6 +49,18 @@ export class View {
 
         // [Resize] 배경 생성직후, 캔버스 초기화 위해 호출.
         this.Resize();
+    }
+
+    get serialize(): ViewType.serialize {
+        return {
+            zoom: this.zoom,
+            x: this.x,
+            y: this.y,
+            width: this.width,
+            height: this.height,
+            offsetW: this.offsetW,
+            offsetH: this.offsetH,
+        };
     }
     
     // [Value] zoom

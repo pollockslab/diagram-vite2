@@ -12,7 +12,7 @@ export class TabMemento {
     static readonly MAX_HISTORY_SIZE = 50;
 
     id: TabMementoType.ID = null; 
-    history: TabMementoType.History[] = [];
+    history: TabMementoType.History = [];
     nowOrder: number = -1;
     
     constructor() {}
@@ -43,22 +43,8 @@ export class TabMemento {
 
     Init() {
         this.serialize = TabMemento.origin;
-
     }
 
-    /**
-     * [Function] InitLoad
-     * @description 탭 변경 시, 호출하여 메멘토 초기화.
-     * @param args: {history: TabMementoType.Memento[], order: number}
-     */
-    InitLoad(args: {
-        history: TabMementoType.History[],
-        nowOrder : number
-    }) {
-        this.history = args.history ?? [];
-        this.nowOrder  = args.nowOrder ?? -1;
-    }
- 
     /**
      * [Function] Exec
      * @description 명령 저장
@@ -73,9 +59,8 @@ export class TabMemento {
             after : diagram.serialize
         },...(배열)]
      */
-    Exec(command: TabMementoType.Command, works: TabMementoType.work[]) {
+    Exec(object: any) {
 
-        console.log(works)
         // [Now] 미래 시점으로 1 증가
         this.nowOrder++;
         
@@ -83,7 +68,7 @@ export class TabMemento {
         this.history.splice(this.nowOrder);
         
         // [Exec] 새로운 데이터 추가
-        this.history.push({command, works});
+        this.history.push(object);
 
         // [Limit] 최대 크기 초과 시 가장 오래된 항목부터 제거
         this.TrimHistory();
@@ -118,7 +103,6 @@ export class TabMemento {
         if(this.nowOrder >= this.history.length - 1) {return;}
 
         this.nowOrder++;
-        await this.After();
     }
 
     /**
@@ -130,83 +114,7 @@ export class TabMemento {
         // [Validation] 과거 시점이 없다면 리턴.
         if(this.nowOrder < 0) {return;}    
 
-        await this.Before();
         this.nowOrder--;
     }
-
-    // [Commit] Now 데이터를 after -> before 로 실행.
-    private async Before() {
-        const now = this.history[this.nowOrder];
-        console.log(now)
-        switch(now.command) {
-            case 'diagram':
-                for(const work of now.works) {
-                    
-                    if(work.after !== null && work.before === null) {
-                        // [Delete] 다이어그램 삭제
-                        await _MNGR.diagram.DeleteBySerialize(work.after, {isMementoPush: false});
-                    }
-                    else if(work.after === null && work.before !== null) {
-                        // [Insert] 다이어그램 생성
-                        await _MNGR.diagram.Insert(work.before, {isMementoPush: false});
-                    }
-                    else if(work.after !== null && work.before !== null) {
-                        // [Update] 다이어그램 수정
-                        await _MNGR.diagram.UpdateBySerialize(work.before, {isMementoPush: false});
-                    }
-                }
-                break;
-            case 'space-move':
-                if(now.works.length <= 0) {break;}
-                
-                // const work = now.list[0];
-
-                // // [Validaion] 이동할 다이어그램 존재 확인
-                // if(work.after === null || work.before === null) {break;}
-
-                // // [Space] 맵 이동
-                // await _MNGR.space.Move(work.before);
-
-                break;
-        }
-    }
-
-    // [Commit] Now 데이터를 before -> after 로 실행.
-    private async After() {
-        const now = this.history[this.nowOrder];
-
-        switch(now.command) {
-            case 'diagram':
-                for(const work of now.works) {
-                    
-                    if(work.before !== null && work.after === null) {
-                        // [Delete] 다이어그램 삭제
-                        await _MNGR.diagram.DeleteBySerialize(work.before, {isMementoPush: false});
-                    }
-                    else if(work.before === null && work.after !== null) {
-                        // [Insert] 다이어그램 생성
-                        await _MNGR.diagram.Insert(work.after, {isMementoPush: false});
-                    }
-                    else if(work.before !== null && work.after !== null) {
-                        // [Update] 다이어그램 수정
-                        await _MNGR.diagram.UpdateBySerialize(work.after, {isMementoPush: false});
-                    }
-                }
-                break;
-            case 'space-move':
-                if(now.works.length <= 0) {break;}
-                
-                // const work = now.list[0];
-
-                // // [Validaion] 이동할 다이어그램 존재 확인
-                // if(work.after === null || work.before === null) {break;}
-
-                // // [Space] 맵 이동
-                // await _MNGR.space.Move(work.after);
-
-                break;
-        }
-    }
-
 }
 

@@ -12,7 +12,7 @@ export function Draw() {
     _VIEW.board.Draw(ManagerViewDiagram.List());
 
     // [Effects]
-    _VIEW.effect.AddSquare(0, 0, 100, 100, 'skyblue');
+    // _VIEW.effect.AddSquare(0, 0, 100, 100, 'skyblue');
     _VIEW.effect.AddPoint(0, 0, 'green');
     _VIEW.effect.Draw();
 }
